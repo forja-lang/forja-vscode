@@ -1,0 +1,166 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Forja",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#080607",
+    "editor.foreground": "#f5ede8",
+    "editorCursor.foreground": "#ff8c69",
+    "editor.selectionBackground": "#3a2528",
+    "editor.lineHighlightBackground": "#120f10",
+    "editorLineNumber.foreground": "#8e807a",
+    "editorLineNumber.activeForeground": "#f5ede8",
+    "editorIndentGuide.background1": "#2d2325",
+    "editorWidget.background": "#1e181a",
+    "editorWidget.border": "#2d2325",
+    "editorSuggestWidget.background": "#1e181a",
+    "editorSuggestWidget.border": "#2d2325",
+    "editorSuggestWidget.selectedBackground": "#302426",
+    "activityBar.background": "#120f10",
+    "activityBar.foreground": "#f5ede8",
+    "activityBar.activeBorder": "#ed452c",
+    "sideBar.background": "#120f10",
+    "sideBar.foreground": "#f5ede8",
+    "sideBar.border": "#2d2325",
+    "statusBar.background": "#1e181a",
+    "statusBar.foreground": "#f5ede8",
+    "statusBar.border": "#2d2325",
+    "titleBar.activeBackground": "#120f10",
+    "titleBar.activeForeground": "#f5ede8",
+    "activityBarBadge.background": "#ed452c",
+    "activityBarBadge.foreground": "#ffffff",
+    "button.background": "#ed452c",
+    "button.foreground": "#ffffff",
+    "button.hoverBackground": "#ff8164",
+    "focusBorder": "#ff8c69",
+    "input.background": "#1e181a",
+    "input.border": "#2d2325",
+    "dropdown.background": "#1e181a",
+    "dropdown.border": "#2d2325",
+    "list.hoverBackground": "#1e181a",
+    "list.activeSelectionBackground": "#302426",
+    "list.activeSelectionForeground": "#f5ede8",
+    "terminal.background": "#080607",
+    "terminal.foreground": "#f5ede8"
+  },
+  "tokenColors": [
+    {
+      "name": "Comentarios",
+      "scope": [
+        "comment",
+        "comment.line",
+        "comment.block"
+      ],
+      "settings": {
+        "foreground": "#8e807a",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Palabras clave",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "keyword.other",
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#ff8c69",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Tipos",
+      "scope": [
+        "storage.type",
+        "support.type",
+        "entity.name.type",
+        "entity.name.class",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#82b1ff"
+      }
+    },
+    {
+      "name": "Funciones",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "variable.function"
+      ],
+      "settings": {
+        "foreground": "#ffd666"
+      }
+    },
+    {
+      "name": "Strings y caracteres",
+      "scope": [
+        "string",
+        "string.quoted",
+        "string.quoted.double",
+        "string.quoted.single",
+        "constant.character"
+      ],
+      "settings": {
+        "foreground": "#a3e68f"
+      }
+    },
+    {
+      "name": "Números",
+      "scope": [
+        "constant.numeric",
+        "constant.numeric.integer",
+        "constant.numeric.decimal"
+      ],
+      "settings": {
+        "foreground": "#ffb74d"
+      }
+    },
+    {
+      "name": "Booleanos y nulo",
+      "scope": [
+        "constant.language",
+        "constant.language.boolean"
+      ],
+      "settings": {
+        "foreground": "#ff8c69"
+      }
+    },
+    {
+      "name": "Atributos",
+      "scope": [
+        "entity.name.tag",
+        "attribute"
+      ],
+      "settings": {
+        "foreground": "#ffd666"
+      }
+    },
+    {
+      "name": "Operadores y puntuación",
+      "scope": [
+        "keyword.operator",
+        "punctuation",
+        "meta.brace",
+        "meta.delimiter",
+        "storage.type.function"
+      ],
+      "settings": {
+        "foreground": "#b0a09a"
+      }
+    },
+    {
+      "name": "Variables",
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.other.readwrite",
+        "identifier"
+      ],
+      "settings": {
+        "foreground": "#f5ede8"
+      }
+    }
+  ]
+}
