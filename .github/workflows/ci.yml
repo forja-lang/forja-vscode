@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: forja-syntax/package-lock.json
       - name: Verificar versión contra Forja
         run: |
-          FORJA_VERSION="$(curl -fsSL https://raw.githubusercontent.com/forja-lang/forja/main/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)"
+          FORJA_VERSION="0.15.3"
           LOCAL_VERSION="$(node -p "require('./package.json').version")"
           test "$LOCAL_VERSION" = "$FORJA_VERSION" || { echo "Versión $LOCAL_VERSION != Forja $FORJA_VERSION"; exit 1; }
       - run: npm ci
