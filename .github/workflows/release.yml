@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: forja-syntax
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: forja-syntax/package-lock.json
+      - run: npm ci
+      - run: npm run compile
+      - name: Leer versión
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Empaquetar VSIX
+        run: npx @vscode/vsce package --out "forja-syntax-${{ steps.version.outputs.version }}.vsix"
+      - uses: ncipollo/release-action@v1
+        with:
+          tag: v${{ steps.version.outputs.version }}
+          name: Forja VS Code v${{ steps.version.outputs.version }}
+          artifacts: forja-syntax/forja-syntax-${{ steps.version.outputs.version }}.vsix
+          allowUpdates: true
+          replacesArtifacts: true
+          omitBodyDuringUpdate: true
+          generateReleaseNotes: true
+          makeLatest: true
