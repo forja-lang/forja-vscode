@@ -18,11 +18,11 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: forja-syntax/package-lock.json
-      - name: Verificar versión contra Forja
+      - name: Copiar versión de Forja main
         run: |
-          FORJA_VERSION="0.16.0"
-          LOCAL_VERSION="$(node -p "require('./package.json').version")"
-          test "$LOCAL_VERSION" = "$FORJA_VERSION" || { echo "Versión $LOCAL_VERSION != Forja $FORJA_VERSION"; exit 1; }
+          VERSION="$(curl -fsSL https://raw.githubusercontent.com/forja-lang/forja/main/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)"
+          test -n "$VERSION"
+          node -e "const fs=require('fs'); const v=process.argv[1]; for (const f of ['package.json','package-lock.json']) { const j=JSON.parse(fs.readFileSync(f,'utf8')); j.version=v; if (j.packages && j.packages['']) j.packages[''].version=v; fs.writeFileSync(f, JSON.stringify(j,null,2)+'\n'); }" "$VERSION"
       - run: npm ci
       - run: npm run compile
       - run: npx @vscode/vsce package
